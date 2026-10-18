@@ -14,7 +14,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
-  <link rel="modulepreload" href="assets/js/hero3d.js" />
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -58,12 +57,28 @@
     <!-- HERO -->
     <section class="hero" id="inicio" aria-labelledby="hero-title" data-hero>
       <div class="hero-visual" aria-hidden="true">
-        <picture class="hero-fallback">
-          <source media="(max-width: 767px)" srcset="assets/img/hero-fallback-mobile.webp" />
-          <img src="assets/img/hero-fallback-desktop.webp" alt="" width="1440" height="900" fetchpriority="high" />
-        </picture>
-        <canvas class="hero-canvas" data-hero-canvas></canvas>
+        <!-- Capa 1 y 2: foto real de surcos (repo ENECE) partida en lejos/cerca para dar profundidad -->
+        <div class="hero-scene" data-depth-scene>
+          <img class="scene-far" src="assets/img/campo-surcos-1920.webp" srcset="assets/img/campo-surcos-1280.webp 1280w, assets/img/campo-surcos-1920.webp 1920w" sizes="(max-width: 767px) 1280px, 120vw" alt="" width="1920" height="1081" fetchpriority="high" decoding="async" data-layer="far" />
+          <img class="scene-near" src="assets/img/campo-surcos-cerca-1920.webp" srcset="assets/img/campo-surcos-cerca-1280.webp 1280w, assets/img/campo-surcos-cerca-1920.webp 1920w" sizes="(max-width: 767px) 1280px, 120vw" alt="" width="1920" height="519" decoding="async" data-layer="near" />
+        </div>
         <div class="hero-vignette"></div>
+        <!-- Capa 3: papas reales recortadas (fotos del repo ENECE) flotando con sombra -->
+        <div class="potatoes" data-potatoes>
+          <div class="pot-glow"></div>
+          <div class="pot pot-3">
+            <span class="pot-shadow"></span>
+            <div class="pot-float"><div class="pot-tilt"><img src="assets/img/papa-real-3.webp" srcset="assets/img/papa-real-3-sm.webp 227w, assets/img/papa-real-3.webp 454w" sizes="16vw" alt="" width="454" height="620" decoding="async" /></div></div>
+          </div>
+          <div class="pot pot-2">
+            <span class="pot-shadow"></span>
+            <div class="pot-float"><div class="pot-tilt"><img src="assets/img/papa-real-2.webp" srcset="assets/img/papa-real-2-sm.webp 203w, assets/img/papa-real-2.webp 407w" sizes="14vw" alt="" width="407" height="900" decoding="async" /></div></div>
+          </div>
+          <div class="pot pot-1">
+            <span class="pot-shadow"></span>
+            <div class="pot-float"><div class="pot-tilt"><img src="assets/img/papa-real-1.webp" srcset="assets/img/papa-real-1-sm.webp 393w, assets/img/papa-real-1.webp 787w" sizes="(max-width: 767px) 60vw, 28vw" alt="" width="787" height="1000" decoding="async" /></div></div>
+          </div>
+        </div>
       </div>
 
       <div class="wrap hero-inner">
@@ -85,13 +100,6 @@
           <a class="btn btn-violet" href="#variedades">Ver variedades</a>
           <a class="btn btn-ghost" href="#contacto">Hablemos</a>
         </div>
-      </div>
-
-      <div class="hero-variety" aria-hidden="true" data-variety-caption>
-        <span class="hv-label">Variedad en pantalla</span>
-        <span class="hv-name" data-variety-name>Atlantic</span>
-        <span class="hv-desc" data-variety-desc>Tubérculo redondeado · industria de chips</span>
-        <span class="hv-progress"><i data-variety-bar></i></span>
       </div>
 
       <div class="hero-facts">

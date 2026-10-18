@@ -50,32 +50,40 @@ if (rot && !reduceMotion.matches) {
   }, 2600);
 }
 
-/* ---------- Hero 3D (solo desktop, sin reduced-motion, con WebGL) ---------- */
+/* ---------- Hero fotográfico con profundidad ----------
+   Capas reales (surcos lejos/cerca + 3 papas recortadas) que se mueven a distinta
+   velocidad con el mouse y el scroll, más flotación CSS. Solo desktop, sin
+   reduced-motion; en mobile y reduced-motion queda la misma composición estática. */
 const hero = document.querySelector("[data-hero]");
-const canvas = document.querySelector("[data-hero-canvas]");
-const hasWebGL = (() => {
-  try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; }
-})();
-const wants3D = params.get("3d") === "1" ||
-  (!reduceMotion.matches && window.matchMedia("(min-width: 768px)").matches && !(navigator.connection && navigator.connection.saveData));
-const nameEl = document.querySelector("[data-variety-name]");
-const descEl = document.querySelector("[data-variety-desc]");
-const barEl = document.querySelector("[data-variety-bar]");
-
-if (hero && canvas && hasWebGL && wants3D && params.get("3d") !== "0") {
-  import("./hero3d.js").then(({ initHero }) => {
-    initHero(canvas, {
-      varieties: VARIETIES,
-      capture: params.has("capture"),
-      onReady: () => hero.classList.add("is-3d"),
-      onVariety: (idx) => {
-        const v = VARIETIES[idx];
-        if (nameEl) nameEl.textContent = v.name;
-        if (descEl) descEl.textContent = v.short;
-      },
-      onProgress: (p) => { if (barEl) barEl.style.width = `${(p * 100).toFixed(1)}%`; }
-    });
-  }).catch((err) => console.warn("Hero 3D no disponible, se mantiene la imagen estática.", err));
+const live = params.get("motion") === "1" ||
+  (!reduceMotion.matches && window.matchMedia("(min-width: 768px) and (pointer: fine)").matches && params.get("motion") !== "0");
+if (hero && live) {
+  hero.classList.add("is-live");
+  const st = { x: 0, y: 0, tx: 0, ty: 0, s: 0, ts: 0 };
+  let raf = 0, visible = true;
+  const set = () => {
+    st.x += (st.tx - st.x) * 0.06; st.y += (st.ty - st.y) * 0.06; st.s += (st.ts - st.s) * 0.12;
+    hero.style.setProperty("--px", st.x.toFixed(4));
+    hero.style.setProperty("--py", st.y.toFixed(4));
+    hero.style.setProperty("--sy", st.s.toFixed(4));
+    const moving = Math.abs(st.tx - st.x) + Math.abs(st.ty - st.y) + Math.abs(st.ts - st.s) > 0.0005;
+    raf = moving && visible ? requestAnimationFrame(set) : 0;
+  };
+  const kick = () => { if (!raf && visible) raf = requestAnimationFrame(set); };
+  window.addEventListener("pointermove", (e) => {
+    st.tx = (e.clientX / window.innerWidth) * 2 - 1;
+    st.ty = (e.clientY / window.innerHeight) * 2 - 1;
+    kick();
+  }, { passive: true });
+  window.addEventListener("scroll", () => { st.ts = Math.min(1, window.scrollY / window.innerHeight); kick(); }, { passive: true });
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    hero.classList.toggle("is-paused", !visible);
+    if (visible) kick();
+  }).observe(hero);
+  document.addEventListener("visibilitychange", () => hero.classList.toggle("is-paused", document.hidden));
+  // Solo para generar capturas/video: posición de mouse determinística
+  if (params.has("capture")) window.__heroPointer = (x, y) => { st.x = st.tx = x; st.y = st.ty = y; set(); };
 }
 
 /* ---------- Variedades (tabs accesibles) ---------- */

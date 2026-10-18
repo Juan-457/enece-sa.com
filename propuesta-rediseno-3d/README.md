@@ -1,4 +1,4 @@
-# ENECE S.A. — Propuesta de rediseño con hero 3D (PROTOTIPO)
+# ENECE S.A. — Propuesta de rediseño (PROTOTIPO)
 
 > **No es producción.** Esta carpeta vive solo en la rama `propuesta-rediseno-3d`.
 > GitHub Pages publica desde `main` (raíz), así que nada de esto llega a enece-sa.com
@@ -6,27 +6,39 @@
 > `robots.txt` de la carpeta bloquea todo.
 
 ## Qué es
-- `index.html`: home rediseñada (hero 3D, qué hacemos, empresa, banda de compromiso,
+- `index.html`: home rediseñada (hero fotográfico con profundidad, qué hacemos, empresa, banda de compromiso,
   variedades interactivas, Instagram, ubicación + contacto, trabajá con nosotros).
 - `trabaja-con-nosotros.html`: postulación (mismos campos que el sitio actual).
 - **Formularios DEMO:** no tienen `action` ni hacen `fetch`; el submit valida y muestra
   "Demo: en este prototipo el formulario no envía datos". (El sitio real usa
   `form.umanoai.com.ar/enece` y `/enece-trabaja`; reconectar recién al pasar a producción.)
-- Sin build. Three.js r170 vendorizado en `assets/vendor/three.module.min.js` (MIT),
-  cargado con `import()` dinámico **solo** en desktop (≥768px), sin `prefers-reduced-motion`,
-  sin Save-Data y con WebGL. En el resto se ve `assets/img/hero-fallback-*.webp`
-  (render estático de la misma escena).
+- Sin build y sin librerías: el hero es HTML + CSS 3D + ~40 líneas de JS.
 
-## Animación del hero (`assets/js/hero3d.js`)
-Un tubérculo de papa (esfera deformada con ruido, "ojos" y lenticelas) que cada ~5,7 s
-cambia de forma y color de piel según las 5 variedades del catálogo (Atlantic redondeado,
-Innovator oblongo, Taurus grande redondeado, Spunta y Sagitta oval alargadas), flotando
-sobre un campo de surcos hecho de ~18k partículas que avanza como un vuelo de dron.
-Parallax suave con el mouse. Se pausa fuera de pantalla y con la pestaña oculta;
-DPR limitado a 1,75; `powerPreference: low-power`.
+## Hero fotográfico con profundidad (v2)
+Reemplaza a la papa 3D procedural de la v1 (descartada: "media fea").
+- **Fondo:** foto real de surcos con tractor (`2.jpg` del repo) etalonada oscura con
+  cielo violeta, partida en dos capas (lejos / cerca, con borde difuminado) que se
+  desplazan a distinta velocidad con el mouse y el scroll, más un Ken Burns lento.
+- **Papas:** 3 papas reales recortadas de la foto `5.jpeg` del repo (cajón de papas),
+  sin fondo, con sombra, luz cálida/violeta, flotación suave y tilt 3D
+  (`perspective` + `translateZ` por capa). La de atrás va desenfocada (profundidad de campo).
+- Se pausa fuera de pantalla / pestaña oculta. Solo se anima en desktop con puntero fino
+  y sin `prefers-reduced-motion`; en mobile y reduced-motion queda la misma composición
+  estática (es su propio fallback; no hay WebGL).
+- **Sin rotación por variedad:** no hay fotos por variedad, así que el hero no asocia
+  ninguna papa a Atlantic/Spunta/etc. Las variedades siguen en su sección, como texto.
+- Debug: `?motion=1` fuerza la animación, `?motion=0` la apaga.
 
-Parámetros de debug: `?3d=1` fuerza 3D (también en mobile), `?3d=0` lo apaga,
-`?capture=1` deja un cuadro fijo (usado para generar el fallback y el video).
+## Fuentes y licencias de imágenes
+Todas las fotos son **del propio repo/sitio de ENECE** (material del cliente). No se usaron
+bancos de imágenes ni imágenes generadas por IA.
+
+| Archivo | Origen (repo `enece-sa.com`) | Tratamiento |
+|---|---|---|
+| `papa-real-1/2/3(-sm).webp` | `5.jpeg` (cajón de papas) | recorte sin fondo con rembg (modelo SAM, local) + limpieza de bordes |
+| `campo-surcos-*.webp`, `campo-surcos-cerca-*.webp` | `2.jpg` (surcos + tractor) | etalonado oscuro, cielo violeta, capa "cerca" con alfa |
+| resto de `assets/img/*.webp` | fotos del sitio actual (surcos, procesamiento, cámaras, etc.) | redimensionado a WebP |
+| `assets/video/dron-floracion-720.mp4` | `dron-floracion.mp4` | recodificado 720p |
 
 ## Ver local
 ```bash
