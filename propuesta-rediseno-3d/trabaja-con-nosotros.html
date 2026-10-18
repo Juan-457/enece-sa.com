@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>Trabajá con nosotros — ENECE S.A. (prototipo)</title>
+  <meta name="description" content="Prototipo de rediseño del sitio de ENECE S.A. No es el sitio en producción." />
+  <meta name="theme-color" content="#16121c" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180x180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="demo-ribbon" role="note">
+    <span class="demo-dot" aria-hidden="true"></span>
+    <span class="ribbon-long">Propuesta de rediseño · prototipo no productivo · los formularios no envían datos</span>
+    <span class="ribbon-short">Prototipo de rediseño · formularios demo</span>
+  </div>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html#inicio" aria-label="ENECE S.A. — inicio">
+        <img src="assets/img/logo-enece-blanco.png" alt="ENECE — Producción agrícola" width="169" height="80" />
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" data-nav-toggle>
+        <span class="sr-only">Abrir menú</span>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav id="nav-principal" class="nav" aria-label="Principal" data-nav>
+        <ul>
+          <li><a href="index.html#empresa">Empresa</a></li>
+          <li><a href="index.html#que-hacemos">Qué hacemos</a></li>
+          <li><a href="index.html#variedades">Variedades</a></li>
+          <li><a href="index.html#ubicacion">Ubicación</a></li>
+          <li><a href="trabaja-con-nosotros.html" aria-current="page">Trabajá con nosotros</a></li>
+        </ul>
+        <div class="nav-aside">
+          <div class="lang" role="group" aria-label="Idioma">
+            <a href="#" aria-current="true">ES</a>
+            <a href="#" class="is-pending" title="Pendiente: versión en inglés del prototipo" aria-disabled="true">EN</a>
+            <a href="#" class="is-pending" title="Pendiente: versión en portugués del prototipo" aria-disabled="true">PT</a>
+          </div>
+          <a class="btn btn-sm btn-violet" href="index.html#contacto">Contacto</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-hero" aria-labelledby="t-title">
+      <div class="wrap">
+        <a class="back-link" href="index.html">← Volver al sitio</a>
+        <p class="kicker">Sumate a ENECE</p>
+        <h1 id="t-title" class="h2">Trabajá con<br />nosotros.</h1>
+        <p class="lead">Somos una empresa familiar con más de 60 años de experiencia en cultivo y comercialización de papa. Si te interesa formar parte de nuestro equipo, contanos un poco sobre vos y dejanos tu CV: revisamos todas las postulaciones y te contactamos si tu perfil encaja con una búsqueda activa.</p>
+      </div>
+    </section>
+    <section class="section section-ink" id="postulacion" aria-labelledby="p-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="contact-form-wrap" style="max-width:860px">
+          <h2 id="p-title" class="h3">Formulario de postulación</h2>
+          <form class="form" data-demo-form novalidate>
+            <div class="field"><label for="p-nombre">Nombre y apellido</label><input id="p-nombre" name="nombre" type="text" autocomplete="name" required /></div>
+            <div class="field"><label for="p-mail">Mail</label><input id="p-mail" name="mail" type="email" autocomplete="email" required /></div>
+            <div class="field"><label for="p-tel">Teléfono</label><input id="p-tel" name="telefono" type="tel" autocomplete="tel" required /></div>
+            <div class="field"><label for="p-area">Área de interés</label>
+              <select id="p-area" name="puesto" required>
+                <option value="" disabled selected>Elegí un área</option>
+                <option value="Produccion">Producción / Campo</option>
+                <option value="Logistica">Logística y depósito</option>
+                <option value="Administracion">Administración</option>
+                <option value="Comercial">Comercial / Ventas</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+            <div class="field field-full"><label for="p-cv">Adjuntá tu CV</label><input id="p-cv" name="cv" type="file" accept=".pdf,.doc,.docx" required aria-describedby="p-cv-hint" /><span class="field-hint" id="p-cv-hint">PDF o Word, máx. 5 MB. En este prototipo el archivo no se sube.</span></div>
+            <div class="field field-full"><label for="p-msj">Contanos por qué te gustaría sumarte a ENECE <span style="font-weight:400">(opcional)</span></label><textarea id="p-msj" name="mensaje" rows="5"></textarea></div>
+            <div class="form-foot field-full">
+              <button class="btn btn-violet" type="submit">Enviar postulación</button>
+              <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img src="assets/img/logo-enece-blanco.png" alt="ENECE — Producción agrícola" width="127" height="60" loading="lazy" />
+        <p>ENECE S.A. · Productores de papa en Argentina.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Pie de página">
+        <a href="index.html#empresa">Empresa</a>
+        <a href="index.html#variedades">Variedades</a>
+        <a href="index.html#ubicacion">Ubicación</a>
+        <a href="trabaja-con-nosotros.html">Trabajá con nosotros</a>
+        <a href="https://www.instagram.com/enece.agro/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+      <a class="footer-umano" href="https://umanoai.com.ar/" target="_blank" rel="noopener noreferrer">
+        <span>Desarrollado por</span>
+        <img src="assets/img/umanoai.png" alt="UmanoAI" width="44" height="44" loading="lazy" />
+      </a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" type="module"></script>
+</body>
+</html>

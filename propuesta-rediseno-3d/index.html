@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>ENECE S.A. — Propuesta de rediseño (prototipo)</title>
+  <meta name="description" content="Prototipo de rediseño del sitio de ENECE S.A. No es el sitio en producción." />
+  <meta name="theme-color" content="#16121c" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180x180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="modulepreload" href="assets/js/hero3d.js" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="demo-ribbon" role="note">
+    <span class="demo-dot" aria-hidden="true"></span>
+    <span class="ribbon-long">Propuesta de rediseño · prototipo no productivo · los formularios no envían datos</span>
+    <span class="ribbon-short">Prototipo de rediseño · formularios demo</span>
+  </div>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="ENECE S.A. — inicio">
+        <img src="assets/img/logo-enece-blanco.png" alt="ENECE — Producción agrícola" width="169" height="80" />
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" data-nav-toggle>
+        <span class="sr-only">Abrir menú</span>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav id="nav-principal" class="nav" aria-label="Principal" data-nav>
+        <ul>
+          <li><a href="#empresa">Empresa</a></li>
+          <li><a href="#que-hacemos">Qué hacemos</a></li>
+          <li><a href="#variedades">Variedades</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
+          <li><a href="trabaja-con-nosotros.html">Trabajá con nosotros</a></li>
+        </ul>
+        <div class="nav-aside">
+          <div class="lang" role="group" aria-label="Idioma">
+            <a href="#" aria-current="true">ES</a>
+            <a href="#" class="is-pending" title="Pendiente: versión en inglés del prototipo" aria-disabled="true">EN</a>
+            <a href="#" class="is-pending" title="Pendiente: versión en portugués del prototipo" aria-disabled="true">PT</a>
+          </div>
+          <a class="btn btn-sm btn-violet" href="#contacto">Contacto</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title" data-hero>
+      <div class="hero-visual" aria-hidden="true">
+        <picture class="hero-fallback">
+          <source media="(max-width: 767px)" srcset="assets/img/hero-fallback-mobile.webp" />
+          <img src="assets/img/hero-fallback-desktop.webp" alt="" width="1440" height="900" fetchpriority="high" />
+        </picture>
+        <canvas class="hero-canvas" data-hero-canvas></canvas>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="wrap hero-inner">
+        <p class="kicker reveal">Bienvenidos a ENECE</p>
+        <h1 id="hero-title" class="hero-title reveal" data-delay="80">
+          Experiencia en cultivo y comercialización <span class="accent">de papa.</span>
+        </h1>
+        <p class="hero-rotator reveal" data-delay="160">
+          <span class="sr-only">Producción, procesamiento, exportación y papa-semilla.</span>
+          <span aria-hidden="true">Desde los comienzos:</span>
+          <span class="rotator" aria-hidden="true" data-rotator>
+            <span class="is-active">producción</span>
+            <span>procesamiento</span>
+            <span>exportación</span>
+            <span>papa-semilla</span>
+          </span>
+        </p>
+        <div class="hero-ctas reveal" data-delay="240">
+          <a class="btn btn-violet" href="#variedades">Ver variedades</a>
+          <a class="btn btn-ghost" href="#contacto">Hablemos</a>
+        </div>
+      </div>
+
+      <div class="hero-variety" aria-hidden="true" data-variety-caption>
+        <span class="hv-label">Variedad en pantalla</span>
+        <span class="hv-name" data-variety-name>Atlantic</span>
+        <span class="hv-desc" data-variety-desc>Tubérculo redondeado · industria de chips</span>
+        <span class="hv-progress"><i data-variety-bar></i></span>
+      </div>
+
+      <div class="hero-facts">
+        <div class="wrap facts-grid">
+          <div class="fact"><strong>+60</strong><span>años de experiencia familiar en papa</span></div>
+          <div class="fact"><strong>2015</strong><span>comienza la historia de ENECE S.A.</span></div>
+          <div class="fact"><strong>5</strong><span>variedades: Atlantic, Innovator, Taurus, Spunta y Sagitta</span></div>
+          <div class="fact"><strong>Cte. N. Otamendi</strong><span>Provincia de Buenos Aires, Argentina</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUÉ HACEMOS -->
+    <section class="section section-light" id="que-hacemos" aria-labelledby="qh-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker kicker-dark">Qué hacemos</p>
+          <h2 id="qh-title" class="h2">Producción, procesamiento<br />y exportación de papa.</h2>
+          <p class="lead">Desde los comienzos nos dedicamos a la producción, procesamiento y exportación de diversas variedades de papas. También producimos papa-semilla para autoabastecimiento y para proveer a terceros.</p>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar reveal">
+            <figure><img src="assets/img/surcos-800.webp" alt="Surcos de papa en el campo" loading="lazy" decoding="async" width="800" height="533" /></figure>
+            <div class="pillar-body">
+              <span class="pillar-num">01</span>
+              <h3>Producción</h3>
+              <p>Cultivo de diversas variedades de papa, con más de 60 años de experiencia familiar en el rubro.</p>
+            </div>
+          </article>
+          <article class="pillar reveal" data-delay="80">
+            <figure><img src="assets/img/procesamiento-800.webp" alt="Personal seleccionando papas en la línea de procesamiento" loading="lazy" decoding="async" width="800" height="533" /></figure>
+            <div class="pillar-body">
+              <span class="pillar-num">02</span>
+              <h3>Procesamiento</h3>
+              <p>Procesamos nuestra producción de papa. <mark class="todo">Pendiente: detalle del proceso (lavado, selección, embolsado…) a confirmar con ENECE.</mark></p>
+            </div>
+          </article>
+          <article class="pillar reveal" data-delay="160">
+            <figure><img src="assets/img/transporte-800.webp" alt="Camión de transporte de papa" loading="lazy" decoding="async" width="450" height="800" class="obj-bottom" /></figure>
+            <div class="pillar-body">
+              <span class="pillar-num">03</span>
+              <h3>Exportación</h3>
+              <p>Exportamos diversas variedades de papa. <mark class="todo">Pendiente: destinos y modalidad a confirmar con ENECE.</mark></p>
+            </div>
+          </article>
+          <article class="pillar reveal" data-delay="240">
+            <figure><img src="assets/img/floracion-800.webp" alt="Plantas de papa en floración" loading="lazy" decoding="async" width="800" height="533" /></figure>
+            <div class="pillar-body">
+              <span class="pillar-num">04</span>
+              <h3>Papa-semilla</h3>
+              <p>Producimos papa-semilla para autoabastecimiento y para proveer a terceros.</p>
+            </div>
+          </article>
+          <article class="pillar pillar-wide reveal" data-delay="80">
+            <figure><img src="assets/img/camaras-1600.webp" alt="Cámara de almacenamiento de papa con ventiladores" loading="lazy" decoding="async" width="1600" height="1067" /></figure>
+            <div class="pillar-body">
+              <span class="pillar-num">05</span>
+              <h3>Cámaras frigoríficas</h3>
+              <p>Poseemos varias cámaras frigoríficas de almacenamiento para cada uno de nuestros clientes. Creemos que es un servicio fundamental para mantener nuestros productos en excelente estado.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMPRESA -->
+    <section class="section section-ink" id="empresa" aria-labelledby="empresa-title">
+      <div class="wrap empresa-grid">
+        <div class="empresa-text">
+          <p class="kicker reveal">Empresa</p>
+          <h2 id="empresa-title" class="h2 reveal" data-delay="60">Una mejor<br />agricultura.</h2>
+          <ol class="timeline">
+            <li class="reveal" data-delay="100">
+              <span class="tl-mark">+60 años</span>
+              <p>Somos la continuidad de una empresa familiar que cuenta con más de 60 años de experiencia en cultivo y comercialización de papas.</p>
+            </li>
+            <li class="reveal" data-delay="160">
+              <span class="tl-mark">2015</span>
+              <p>Nuestra historia comienza en el año 2015, a partir de la vocación y ganas de continuar prosperando en el rubro de producción de una hortaliza tan fundamental como lo es la papa.</p>
+            </li>
+            <li class="reveal" data-delay="220">
+              <span class="tl-mark">Hoy</span>
+              <p>ENECE S.A. es una empresa de explotación agrícola especializada en el cultivo de papa, la cual se esfuerza para seguir creciendo, aprendiendo y superándose.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="empresa-media" aria-hidden="false">
+          <figure class="em-a reveal"><img src="assets/img/aerea-planta-1600.webp" alt="Vista aérea del establecimiento" loading="lazy" decoding="async" width="1600" height="900" /></figure>
+          <figure class="em-b reveal" data-delay="120"><img src="assets/img/entrada-800.webp" alt="Cartel de ENECE en el acceso al establecimiento" loading="lazy" decoding="async" width="800" height="600" /></figure>
+          <figure class="em-c reveal" data-delay="200"><img src="assets/img/manos-cosecha-800.webp" alt="Manos sosteniendo papas recién cosechadas" loading="lazy" decoding="async" width="800" height="450" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANDA VIDEO -->
+    <section class="band" aria-label="Compromiso">
+      <video class="band-video" muted loop playsinline preload="none" poster="assets/img/dron-floracion-poster-1600.webp" data-lazy-video aria-hidden="true">
+        <source data-src="assets/video/dron-floracion-720.mp4" type="video/mp4" />
+      </video>
+      <div class="band-overlay"></div>
+      <div class="wrap band-inner">
+        <p class="band-line reveal">Sembramos <em>compromiso.</em></p>
+        <p class="band-line reveal" data-delay="120">Cosechamos <em>confianza.</em></p>
+        <p class="band-line reveal" data-delay="240">Protegemos el <em>futuro.</em></p>
+      </div>
+    </section>
+
+    <!-- VARIEDADES -->
+    <section class="section section-light" id="variedades" aria-labelledby="var-title">
+      <div class="wrap">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="kicker kicker-dark">Productos</p>
+            <h2 id="var-title" class="h2">Nuestras variedades.</h2>
+          </div>
+          <p class="lead">Elegí una variedad para ver sus características.</p>
+        </div>
+
+        <div class="varieties reveal" data-varieties>
+          <div class="var-tabs" role="tablist" aria-label="Variedades de papa">
+            <button role="tab" id="tab-atlantic" aria-controls="panel-variedad" aria-selected="true" data-var="0">Atlantic</button>
+            <button role="tab" id="tab-innovator" aria-controls="panel-variedad" aria-selected="false" tabindex="-1" data-var="1">Innovator</button>
+            <button role="tab" id="tab-taurus" aria-controls="panel-variedad" aria-selected="false" tabindex="-1" data-var="2">Taurus</button>
+            <button role="tab" id="tab-spunta" aria-controls="panel-variedad" aria-selected="false" tabindex="-1" data-var="3">Spunta</button>
+            <button role="tab" id="tab-sagitta" aria-controls="panel-variedad" aria-selected="false" tabindex="-1" data-var="4">Sagitta</button>
+          </div>
+          <div class="var-panel" id="panel-variedad" role="tabpanel" aria-labelledby="tab-atlantic" tabindex="0" data-var-panel>
+            <div class="var-figure" aria-hidden="true">
+              <svg viewBox="0 0 400 300" class="var-svg">
+                <defs>
+                  <radialGradient id="tuberShade" cx="38%" cy="32%" r="75%">
+                    <stop offset="0%" stop-color="#fff" stop-opacity=".55" />
+                    <stop offset="55%" stop-color="#fff" stop-opacity="0" />
+                    <stop offset="100%" stop-color="#3a2410" stop-opacity=".45" />
+                  </radialGradient>
+                </defs>
+                <ellipse class="var-shadow" cx="200" cy="262" rx="120" ry="12" />
+                <g class="var-tuber" data-var-tuber>
+                  <ellipse class="var-skin" cx="200" cy="150" rx="105" ry="100" data-var-skin />
+                  <ellipse cx="200" cy="150" rx="105" ry="100" fill="url(#tuberShade)" data-var-shade />
+                  <g class="var-eyes" fill="#000" fill-opacity=".18">
+                    <circle cx="150" cy="110" r="4" /><circle cx="236" cy="128" r="3.5" /><circle cx="190" cy="188" r="3" /><circle cx="255" cy="180" r="3.2" /><circle cx="168" cy="160" r="2.6" />
+                  </g>
+                </g>
+              </svg>
+              <div class="var-flesh"><span data-var-flesh-swatch></span><small data-var-flesh-label>Carne blanca</small></div>
+            </div>
+            <div class="var-info">
+              <p class="var-index" data-var-index>01 / 05</p>
+              <h3 class="var-name" data-var-name>Atlantic</h3>
+              <p class="var-desc" data-var-desc>Variedad para la industria de chips. Tubérculo redondeado, piel casposa, ojos superficiales, carne blanca, buen calibre.</p>
+              <dl class="var-specs" data-var-specs></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="section section-violet" aria-labelledby="ig-title">
+      <div class="wrap ig-grid">
+        <div class="reveal">
+          <p class="kicker">Instagram</p>
+          <h2 id="ig-title" class="h2">Seguinos en<br />@enece.agro</h2>
+        </div>
+        <div class="ig-side reveal" data-delay="100">
+          <p>Novedades del campo, la cosecha y el equipo.</p>
+          <a class="btn btn-light" href="https://www.instagram.com/enece.agro/" target="_blank" rel="noopener noreferrer">Ver perfil en Instagram</a>
+          <p class="todo-note"><mark class="todo">Pendiente: definir si se mantiene el carrusel del feed (widget RSS.app del sitio actual) o se reemplaza por una grilla curada.</mark></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- UBICACIÓN + CONTACTO -->
+    <section class="section section-ink" id="ubicacion" aria-labelledby="ubi-title">
+      <div class="wrap contact-grid">
+        <div class="contact-info">
+          <p class="kicker reveal">Ubicación</p>
+          <h2 id="ubi-title" class="h2 reveal" data-delay="60">Dónde estamos.</h2>
+          <address class="reveal" data-delay="120">
+            <span class="ci-label">Dirección</span>
+            Av San Martín, Acceso a Comandante Nicanor Otamendi.<br />Prov. Buenos Aires. Argentina.
+          </address>
+          <ul class="ci-list reveal" data-delay="160">
+            <li><span class="ci-label">WhatsApp</span><a href="https://wa.me/542236937609" target="_blank" rel="noopener noreferrer">+54 223 693-7609</a></li>
+            <li><span class="ci-label">E-mail</span><a href="mailto:contacto@enece-sa.com">contacto@enece-sa.com</a></li>
+            <li><span class="ci-label">Horario</span><mark class="todo">Pendiente: horario de atención</mark></li>
+          </ul>
+          <div class="ci-actions reveal" data-delay="200">
+            <a class="btn btn-violet" href="https://www.google.com/maps?q=-38.101861,-57.846528" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
+            <a class="btn btn-ghost" href="https://www.facebook.com/search/top?q=ENECE%20S.A." target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+          <p class="todo-note"><mark class="todo">Pendiente: URL directa de la página de Facebook (hoy el sitio enlaza a una búsqueda).</mark></p>
+
+          <div class="map-shell reveal" data-map>
+            <img src="assets/img/aerea-planta-800.webp" alt="" loading="lazy" decoding="async" width="800" height="450" />
+            <button type="button" class="btn btn-light map-load" data-map-load>Cargar mapa interactivo</button>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap" id="contacto">
+          <h2 class="h3 reveal">Formulario de contacto</h2>
+          <form class="form reveal" data-delay="80" data-demo-form novalidate>
+            <div class="field"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" type="text" autocomplete="name" required /></div>
+            <div class="field"><label for="c-mail">Mail</label><input id="c-mail" name="mail" type="email" autocomplete="email" required /></div>
+            <div class="field"><label for="c-tel">Teléfono</label><input id="c-tel" name="telefono" type="tel" autocomplete="tel" required /></div>
+            <div class="field"><label for="c-asunto">Asunto</label><input id="c-asunto" name="asunto" type="text" required /></div>
+            <div class="field field-full"><label for="c-msj">Mensaje</label><textarea id="c-msj" name="mensaje" rows="5" required></textarea></div>
+            <div class="form-foot field-full">
+              <button class="btn btn-violet" type="submit">Enviar mensaje</button>
+              <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRABAJÁ -->
+    <section class="section section-light jobs-cta" aria-labelledby="jobs-title">
+      <div class="wrap jobs-inner reveal">
+        <div>
+          <p class="kicker kicker-dark">Sumate a ENECE</p>
+          <h2 id="jobs-title" class="h2">Trabajá con nosotros.</h2>
+        </div>
+        <div>
+          <p>Somos una empresa familiar con más de 60 años de experiencia en cultivo y comercialización de papa. Si te interesa formar parte de nuestro equipo, dejanos tu CV.</p>
+          <a class="btn btn-ink" href="trabaja-con-nosotros.html">Completar postulación</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img src="assets/img/logo-enece-blanco.png" alt="ENECE — Producción agrícola" width="127" height="60" loading="lazy" />
+        <p>ENECE S.A. · Productores de papa en Argentina.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Pie de página">
+        <a href="#empresa">Empresa</a>
+        <a href="#variedades">Variedades</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="trabaja-con-nosotros.html">Trabajá con nosotros</a>
+        <a href="https://www.instagram.com/enece.agro/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+      <a class="footer-umano" href="https://umanoai.com.ar/" target="_blank" rel="noopener noreferrer">
+        <span>Desarrollado por</span>
+        <img src="assets/img/umanoai.png" alt="UmanoAI" width="44" height="44" loading="lazy" />
+      </a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" type="module"></script>
+</body>
+</html>
