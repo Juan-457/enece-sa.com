@@ -24,8 +24,8 @@ function shadowTexture() {
   c.width = c.height = 256;
   const g = c.getContext('2d');
   const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-  gr.addColorStop(0, 'rgba(0,0,0,0.62)');
-  gr.addColorStop(0.35, 'rgba(0,0,0,0.32)');
+  gr.addColorStop(0, 'rgba(0,0,0,0.8)');
+  gr.addColorStop(0.35, 'rgba(0,0,0,0.42)');
   gr.addColorStop(0.7, 'rgba(0,0,0,0.08)');
   gr.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = gr;
@@ -34,6 +34,12 @@ function shadowTexture() {
   t.colorSpace = SRGBColorSpace;
   return t;
 }
+
+// Look "campo": integra la papa con la foto de surcos al atardecer (cielo violeta detrás, sombra lejana = flotando).
+const PRESETS = {
+  field: { exposure: 0.64, env: 0.1, key: [0xffd9b8, 2.4, -3.0, 3.4, 1.0], rim: [0xb0a2ff, 8.0, 2.4, 1.5, -3.0], kick: [0xffb07a, 2.6, -2.8, 0.8, -3.0],
+    fill: [0x6e5ca0, 0.6, 2.5, -0.5, 2.4], hemi: [0xa99fd8, 0x241a14, 0.3], tint: [0.93, 0.79, 0.62], shadowY: -0.8, shadowSize: 1.3, shadowOpacity: 1.0, lift: 0.12 }
+};
 
 const damp = (a, b, l, dt) => MathUtils.damp(a, b, l, dt);
 
@@ -47,7 +53,7 @@ const damp = (a, b, l, dt) => MathUtils.damp(a, b, l, dt);
  *  opts.pointer    reaccionar al puntero
  */
 export function createStage(canvas, opts = {}) {
-  const o = Object.assign({ stillAngle: 2, fit: 0.62, autoRotate: 0.16, still: false, pointer: true, maxDpr: 1.75, getProgress: () => 0, onReady: () => {} }, opts);
+  const o = Object.assign({ look: {}, stillAngle: 2, fit: 0.62, autoRotate: 0.16, still: false, pointer: true, maxDpr: 1.75, getProgress: () => 0, onReady: () => {} }, opts);
   let renderer;
   try {
     renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: o.still });
@@ -56,14 +62,15 @@ export function createStage(canvas, opts = {}) {
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, o.maxDpr));
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.86;
+  const L = Object.assign({ exposure: 0.86, env: 0.14, key: [0xffeedd, 3.6, -3.6, 2.6, 0.9], rim: [0xa89bff, 7.5, 3.0, 1.8, -2.6], kick: [0xffc98f, 2.4, -2.8, 0.2, -2.8], fill: [0x9c94c8, 0.35, 2.8, -0.8, 2.0], hemi: [0xf4efe6, 0x0d0c11, 0.12], tint: [1.0, 0.86, 0.64], shadowY: -0.55, shadowSize: 1.35, shadowOpacity: 0.9, lift: 0 }, PRESETS[o.preset] || {}, o.look);
+  renderer.toneMappingExposure = L.exposure;
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.setClearColor(0x000000, 0);
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.14;
+  scene.environmentIntensity = L.env;
 
   const cam = new PerspectiveCamera(24, 1, 0.1, 50);
   const DIST = 4.2;
@@ -71,18 +78,15 @@ export function createStage(canvas, opts = {}) {
   cam.lookAt(0, -0.02, 0);
 
   // Luz de estudio: key cálida arriba-izquierda, contraluces (uno violeta de marca) y fill muy bajo.
-  const key = new DirectionalLight(0xffeedd, 3.6); key.position.set(-3.6, 2.6, 0.9); scene.add(key);
-  const rim = new DirectionalLight(0xa89bff, 7.5); rim.position.set(3.0, 1.8, -2.6); scene.add(rim);
-  const kick = new DirectionalLight(0xffc98f, 2.4); kick.position.set(-2.8, 0.2, -2.8); scene.add(kick);
-  const fill = new DirectionalLight(0x9c94c8, 0.35); fill.position.set(2.8, -0.8, 2.0); scene.add(fill);
-  scene.add(new HemisphereLight(0xf4efe6, 0x0d0c11, 0.12));
+  for (const [c, i, x, y, z] of [L.key, L.rim, L.kick, L.fill]) { const d = new DirectionalLight(c, i); d.position.set(x, y, z); scene.add(d); }
+  scene.add(new HemisphereLight(L.hemi[0], L.hemi[1], L.hemi[2]));
 
   const root = new Group(); scene.add(root);
   const tilt = new Group(); root.add(tilt);
   const spin = new Group(); tilt.add(spin);
-  const shadow = new Mesh(new PlaneGeometry(1.35, 1.35), new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, opacity: 0.9 }));
+  const shadow = new Mesh(new PlaneGeometry(L.shadowSize, L.shadowSize), new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, opacity: L.shadowOpacity }));
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = -0.55;
+  shadow.position.y = L.shadowY;
   root.add(shadow);
 
   let ready = false, raf = 0, visible = true, last = performance.now(), t = 0;
@@ -98,6 +102,7 @@ export function createStage(canvas, opts = {}) {
     const visH = 2 * Math.tan(MathUtils.degToRad(cam.fov / 2)) * DIST;
     const visMin = Math.min(visH, visH * cam.aspect);
     root.scale.setScalar(visMin * o.fit);
+    root.position.y = L.lift * root.scale.y;
     if (!raf || o.still) render();
   }
 
@@ -115,7 +120,7 @@ export function createStage(canvas, opts = {}) {
     tilt.rotation.z = -0.1 - ptr.x * 0.14;
     const bob = Math.sin(t * 0.9) * 0.022;
     tilt.position.y = bob;
-    const s = 1 - bob * 2.2; shadow.scale.set(s, s, s); shadow.material.opacity = 0.9 - bob * 4;
+    const s = 1 - bob * 2.2; shadow.scale.set(s, s, s); shadow.material.opacity = L.shadowOpacity * (1 - bob * 4.5);
     render();
   }
 
@@ -138,7 +143,7 @@ export function createStage(canvas, opts = {}) {
         const old = m.material;
         m.material = new MeshPhysicalMaterial({
           map: old.map, normalMap: old.normalMap, normalScale: old.normalScale.clone().multiplyScalar(1.35),
-          color: new Color(1.0, 0.86, 0.64), roughness: 0.64, metalness: 0,
+          color: new Color(L.tint[0], L.tint[1], L.tint[2]), roughness: 0.64, metalness: 0,
           sheen: 0.5, sheenRoughness: 0.75, sheenColor: new Color(1.0, 0.86, 0.66),
           clearcoat: 0.06, clearcoatRoughness: 0.5
         });
