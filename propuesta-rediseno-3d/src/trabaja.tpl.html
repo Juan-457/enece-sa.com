@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>Trabajá con nosotros — ENECE S.A. (prototipo)</title>
+  <meta name="description" content="Prototipo de rediseño del sitio de ENECE S.A. No es el sitio en producción." />
+  <meta name="theme-color" content="#0d0c11" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180x180.png" />
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>(function(d){var r=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]motion=0/.test(location.search);d.className=d.className.replace('no-js','js')+(r?' reduced':' motion');setTimeout(function(){if(!window.__eneceReady){d.classList.remove('motion');d.classList.add('reduced')}},4000)})(document.documentElement)</script>
+</head>
+<body class="page-join">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><span class="cursor-label"></span></span></div>
+
+  <header class="site-header" data-theme="dark">
+    <a class="brand" href="index.html" aria-label="ENECE S.A. — inicio">{{logo-use}}</a>
+    <p class="proto-badge"><span class="dot" aria-hidden="true"></span>Prototipo<span class="pb-long">de rediseño · formularios demo</span></p>
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        <li><a href="index.html#empresa" data-magnetic>Empresa</a></li>
+        <li><a href="index.html#que-hacemos" data-magnetic>Qué hacemos</a></li>
+        <li><a href="index.html#variedades" data-magnetic>Variedades</a></li>
+        <li><a href="index.html#contacto" data-magnetic>Contacto</a></li>
+        <li><a href="trabaja-con-nosotros.html" aria-current="page" data-magnetic>Trabajá con nosotros</a></li>
+      </ul>
+    </nav>
+    <a class="pill pill-header" href="index.html#contacto" data-magnetic><span>Hablemos</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil"><span class="sr-only">Abrir menú</span><i></i><i></i></button>
+  </header>
+
+  <div class="menu-movil" id="menu-movil" hidden>
+    <nav aria-label="Menú móvil">
+      <ol>
+        <li><a href="index.html#empresa"><small>01</small>Empresa</a></li>
+        <li><a href="index.html#que-hacemos"><small>02</small>Qué hacemos</a></li>
+        <li><a href="index.html#variedades"><small>03</small>Variedades</a></li>
+        <li><a href="index.html#contacto"><small>04</small>Contacto</a></li>
+        <li><a href="trabaja-con-nosotros.html" aria-current="page"><small>05</small>Trabajá con nosotros</a></li>
+      </ol>
+    </nav>
+    <p class="menu-meta">contacto@enece-sa.com<br />+54 223 693-7609</p>
+  </div>
+
+  
+  <main id="contenido">
+    <section class="jhero" data-theme="dark" aria-labelledby="jt">
+      <div class="jhero-media" aria-hidden="true" data-parallax="0.12">{{pic|mano|l|100vw|}}</div>
+      <div class="wrap jhero-inner">
+        <a class="link-back" href="index.html" data-magnetic><span aria-hidden="true">←</span> Volver al sitio</a>
+        <p class="eyebrow" data-reveal>Sumate a ENECE</p>
+        <h1 class="display jhero-title" id="jt" data-split>Trabajá con nosotros.</h1>
+        <p class="jhero-text" data-reveal>Somos una empresa familiar con más de 60 años de experiencia en cultivo y comercialización de papa. Si te interesa formar parte de nuestro equipo, contanos un poco sobre vos y dejanos tu CV: revisamos todas las postulaciones y te contactamos si tu perfil encaja con una búsqueda activa.</p>
+        <a class="pill pill-solid" href="#postulacion" data-magnetic data-reveal><span>Completar postulación</span></a>
+      </div>
+    </section>
+
+    <section class="contact jform" id="postulacion" data-theme="light" aria-labelledby="jf-title">
+      <div class="wrap contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow eyebrow-num"><span>01</span>Postulación</p>
+          <h2 class="display contact-title" id="jf-title" data-split>Formulario de postulación.</h2>
+        </div>
+        <form class="form demo-form" novalidate aria-label="Formulario de postulación">
+          <div class="field"><input id="p-nombre" name="nombre" type="text" autocomplete="name" placeholder=" " required /><label for="p-nombre">Nombre y apellido</label></div>
+          <div class="field"><input id="p-mail" name="mail" type="email" autocomplete="email" placeholder=" " required /><label for="p-mail">Mail</label></div>
+          <div class="field"><input id="p-tel" name="telefono" type="tel" autocomplete="tel" placeholder=" " required /><label for="p-tel">Teléfono</label></div>
+          <div class="field field-select">
+            <select id="p-area" name="puesto" required>
+              <option value="" disabled selected>Elegí un área</option>
+              <option value="Produccion">Producción / Campo</option>
+              <option value="Logistica">Logística y depósito</option>
+              <option value="Administracion">Administración</option>
+              <option value="Comercial">Comercial / Ventas</option>
+              <option value="Otro">Otro</option>
+            </select>
+            <label for="p-area">Área de interés</label>
+          </div>
+          <div class="field field-full field-file">
+            <span class="file-label" id="p-cv-lbl">Adjuntá tu CV</span>
+            <label class="file-drop" for="p-cv"><span class="file-name" data-empty="Elegir archivo (PDF o Word)">Elegir archivo (PDF o Word)</span><span class="file-btn" aria-hidden="true">Examinar</span></label>
+            <input class="file-input" id="p-cv" name="cv" type="file" accept=".pdf,.doc,.docx" required aria-labelledby="p-cv-lbl" aria-describedby="p-cv-hint" />
+            <span class="field-hint" id="p-cv-hint">PDF o Word, máx. 5 MB. En este prototipo el archivo no se sube.</span>
+          </div>
+          <div class="field field-full"><textarea id="p-msj" name="mensaje" rows="4" placeholder=" "></textarea><label for="p-msj">Contanos por qué te gustaría sumarte a ENECE (opcional)</label></div>
+          <div class="form-foot">
+            <button class="pill pill-solid pill-dark" type="submit" data-magnetic><span>Enviar postulación</span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  {{footer}}
+
+  <script src="assets/js/lenis.min.js" defer></script>
+  <script src="assets/js/gsap.min.js" defer></script>
+  <script src="assets/js/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/SplitText.min.js" defer></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
