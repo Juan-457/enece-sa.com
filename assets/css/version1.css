@@ -24,7 +24,7 @@
   color: #fff;
 }
 
-.action-button:not(.action-button-facebook):not(.action-button-instagram),
+.action-button:not(.action-button-facebook):not(.action-button-instagram):not(.action-button-linkedin),
 button {
   color: var(--green-soft-text);
 }
@@ -105,4 +105,19 @@ select {
 
 .form-status.is-error {
   color: #b3261e;
+}
+
+/* LinkedIn (2026-11-30) */
+.header-social {
+  gap: 10px;
+}
+
+.action-button.action-button-linkedin {
+  background: #0a66c2;
+  color: #fff;
+}
+
+.action-button.action-button-linkedin:hover,
+.action-button.action-button-linkedin:focus-visible {
+  background: #004182;
 }
